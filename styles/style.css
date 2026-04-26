@@ -1,0 +1,427 @@
+/* =====================
+   Background decorativo
+   ===================== */
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =====================
+   Header
+   ===================== */
+.header {
+    padding: 20px 48px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 32px;
+    height: 32px;
+}
+
+.logo span {
+    font: var(--label-small);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--content-primary);
+}
+
+/* =====================
+   Layout principal (grid desktop)
+   ===================== */
+.main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "left  right"
+        "faq   right";
+    min-height: calc(100vh - 72px);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 48px 64px;
+    gap: 0 64px;
+}
+
+.col-left {
+    grid-area: left;
+    padding-top: 16px;
+}
+
+.col-right {
+    grid-area: right;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 16px;
+}
+
+.faq {
+    grid-area: faq;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 40px;
+}
+
+/* =====================
+   Overline (texto em roboto mono, maiúsculo)
+   ===================== */
+.overline {
+    font: var(--overline);
+    text-transform: uppercase;
+    color: var(--content-secondary);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+/* =====================
+   Título principal
+   ===================== */
+.title {
+    font: var(--display-large);
+    text-transform: uppercase;
+    color: var(--content-primary);
+    line-height: 1.1;
+}
+
+/* =====================
+   FAQ
+   ===================== */
+.faq-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.faq-item-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.faq-item-header img {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.faq-question {
+    font: var(--paragraph-medium);
+    font-weight: 700;
+    color: var(--content-brand);
+}
+
+.faq-answer {
+    font: var(--paragraph-medium);
+    color: var(--content-secondary);
+    padding-left: 30px;
+}
+
+/* =====================
+   Painel: formulário e resultado
+   ===================== */
+.form-section,
+.result-section {
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--background-secondary);
+    border-radius: var(--radius);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =====================
+   Formulário: cabeçalho
+   ===================== */
+.form-heading {
+    font: var(--label-medium);
+    text-transform: uppercase;
+    color: var(--content-primary);
+    margin-bottom: 6px;
+}
+
+.form-description {
+    font: var(--paragraph-medium);
+    color: var(--content-secondary);
+    line-height: 1.6;
+}
+
+/* =====================
+   Campos numéricos (Number field)
+   ===================== */
+.fields {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.number-field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.field-label {
+    font: var(--overline);
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--content-brand);
+    letter-spacing: 1px;
+}
+
+.field-input {
+    font: var(--display-small);
+    color: var(--content-primary);
+    background-color: var(--background-tertiary);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    text-align: center;
+    width: 100%;
+    height: 72px;
+    transition: border-color 0.2s;
+    -moz-appearance: textfield;
+}
+
+/* Remove as setas nativas do input number */
+.field-input::-webkit-outer-spin-button,
+.field-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.field-input:hover {
+    border-color: var(--content-brand);
+}
+
+.field-input:focus {
+    border-color: var(--content-primary);
+}
+
+/* =====================
+   Toggle
+   ===================== */
+.toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+/* Esconde o checkbox nativo */
+.toggle-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-track {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    background-color: var(--background-gray);
+    border-radius: 13px;
+    transition: background-color 0.25s;
+    flex-shrink: 0;
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--content-primary);
+    border-radius: 50%;
+    transition: transform 0.25s;
+}
+
+/* Estado ativo do toggle */
+.toggle-input:checked + .toggle-track {
+    background: var(--gradient-background);
+}
+
+.toggle-input:checked + .toggle-track .toggle-thumb {
+    transform: translateX(22px);
+}
+
+.toggle-text {
+    font: var(--paragraph-medium);
+    color: var(--content-secondary);
+}
+
+/* =====================
+   Botão: Sortear
+   ===================== */
+.btn-sort {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font: var(--label-small);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--content-primary);
+    background-color: var(--background-tertiary);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    width: 100%;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.btn-sort:hover {
+    border-color: var(--accent-blue);
+}
+
+/* =====================
+   Botão: Sortear Novamente
+   ===================== */
+.btn-again {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font: var(--label-small);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--content-primary);
+    background-color: var(--background-tertiary);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    width: 100%;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.btn-again:hover {
+    border-color: var(--accent-blue);
+}
+
+/* =====================
+   Seção de resultado
+   ===================== */
+.result-section {
+    align-items: center;
+    text-align: center;
+}
+
+.result-order {
+    font: var(--paragraph-large);
+    color: var(--content-secondary);
+}
+
+.result-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    min-height: 80px;
+    width: 100%;
+    padding: 16px 0;
+}
+
+/* =====================
+   Número sorteado individual + animação
+   ===================== */
+.result-number {
+    font: var(--display-medium);
+    color: var(--content-brand);
+    opacity: 0;
+    animation: numberReveal 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    /* O delay é controlado por --index, definido via JS em cada elemento */
+    animation-delay: calc(var(--index, 0) * 0.15s);
+}
+
+@keyframes numberReveal {
+    0% {
+        transform: scale(0.1);
+        opacity: 0;
+        filter: blur(8px);
+    }
+    60% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* =====================
+   Responsivo: Mobile (até 768px)
+   ===================== */
+@media (max-width: 768px) {
+
+    .header {
+        padding: 16px 24px;
+    }
+
+    .main {
+        display: flex;
+        flex-direction: column;
+        padding: 24px 24px 48px;
+        gap: 0;
+        min-height: unset;
+    }
+
+    /* Ordem no mobile: título → formulário → FAQ */
+    .col-left  { order: 1; }
+    .col-right { order: 2; padding-top: 24px; justify-content: flex-start; }
+    .faq       { order: 3; padding-top: 32px; }
+
+    .title {
+        font: var(--display-medium);
+        text-transform: uppercase;
+    }
+
+    /* Remove o card no mobile: formulário e resultado ficam sem fundo */
+    .form-section,
+    .result-section {
+        max-width: 100%;
+        padding: 24px 0;
+        background-color: transparent;
+        gap: 20px;
+    }
+
+    .fields {
+        gap: 8px;
+    }
+
+    .field-input {
+        height: 60px;
+        font-size: 28px;
+    }
+
+    .btn-sort,
+    .btn-again {
+        padding: 16px 20px;
+    }
+
+}

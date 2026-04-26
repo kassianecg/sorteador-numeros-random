@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numbers - Sorteador de Números</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,500;8..144,700&family=Roboto+Mono:wght@700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+
+<body>
+
+    <!-- Imagem de fundo com formas geométricas decorativas -->
+    <img src="assets/background.svg" alt="" class="background" aria-hidden="true">
+
+    <!-- Cabeçalho com logo e nome do app -->
+    <header class="header">
+        <div class="logo">
+            <img src="assets/logo.svg" alt="Numbers">
+            <span>NUMBERS</span>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal com layout de duas colunas no desktop -->
+    <main class="main">
+
+        <!-- Coluna esquerda: título e apresentação -->
+        <div class="col-left">
+            <p class="overline">ONLINE - GRATUITO</p>
+            <h1 class="title">SORTEADOR<br>DE NÚMEROS</h1>
+        </div>
+
+        <!-- Coluna direita: painel do formulário ou do resultado -->
+        <div class="col-right">
+
+            <!-- Seção do formulário de sorteio (visível por padrão) -->
+            <div class="form-section" id="form-section">
+
+                <div class="form-header">
+                    <p class="form-heading">QUERO SORTEAR:</p>
+                    <p class="form-description">
+                        Defina o intervalo e a quantidade de números,
+                        clique em "Sortear" e veja os resultados na tela. É
+                        rápido e fácil!
+                    </p>
+                </div>
+
+                <!-- Campos numéricos: quantidade, mínimo e máximo -->
+                <div class="fields">
+                    <div class="number-field">
+                        <label for="quantity" class="field-label">NÚMEROS</label>
+                        <input type="number" id="quantity" class="field-input" value="2" min="1">
+                    </div>
+
+                    <div class="number-field">
+                        <label for="from" class="field-label">DE</label>
+                        <input type="number" id="from" class="field-input" value="1" min="0">
+                    </div>
+
+                    <div class="number-field">
+                        <label for="to" class="field-label">ATÉ</label>
+                        <input type="number" id="to" class="field-input" value="100" min="1">
+                    </div>
+                </div>
+
+                <!-- Toggle: opção de não repetir números sorteados -->
+                <label class="toggle-label" for="no-repeat">
+                    <input type="checkbox" id="no-repeat" class="toggle-input">
+                    <span class="toggle-track">
+                        <span class="toggle-thumb"></span>
+                    </span>
+                    <span class="toggle-text">Não repetir número</span>
+                </label>
+
+                <!-- Botão principal para iniciar o sorteio -->
+                <button class="btn-sort" id="btn-sort" type="button">
+                    SORTEAR
+                    <img src="assets/right-arrow.svg" alt="" aria-hidden="true">
+                </button>
+
+            </div>
+
+            <!-- Seção de resultado (oculta inicialmente, exibida após o sorteio) -->
+            <div class="result-section hidden" id="result-section">
+
+                <p class="overline">RESULTADO DO SORTEIO</p>
+
+                <!-- Indicador da rodada atual: 1° RESULTADO, 2° RESULTADO... -->
+                <p class="result-order" id="result-order">1° RESULTADO</p>
+
+                <!-- Container onde os números sorteados são inseridos via JavaScript -->
+                <div class="result-numbers" id="result-numbers"></div>
+
+                <!-- Botão para sortear novamente sem sair da tela de resultado -->
+                <button class="btn-again" id="btn-again" type="button">
+                    SORTEAR NOVAMENTE
+                    <img src="assets/reset.svg" alt="" aria-hidden="true">
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Perguntas frequentes: posicionadas abaixo da col-left no desktop -->
+        <div class="faq">
+
+            <div class="faq-item">
+                <div class="faq-item-header">
+                    <img src="assets/info-icon.svg" alt="" aria-hidden="true">
+                    <p class="faq-question">Como funciona o sorteador de números?</p>
+                </div>
+                <p class="faq-answer">O sorteador utiliza um algoritmo de geração aleatória para criar números dentro do intervalo especificado pelo usuário.</p>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-item-header">
+                    <img src="assets/info-icon.svg" alt="" aria-hidden="true">
+                    <p class="faq-question">Posso escolher o intervalo dos números?</p>
+                </div>
+                <p class="faq-answer">Sim, você pode definir os valores mínimo e máximo para o intervalo dos números sorteados.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
