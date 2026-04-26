@@ -59,6 +59,9 @@
     --label-medium: 700 20px/150% var(--font-flex);
     --label-small:  700 16px/150% var(--font-flex);
 
+    /* Número no resultado do sorteio (Roboto Mono) */
+    --number-result: 600 3rem/1.5 var(--font-mono);
+
     /* =====================
        Border radius global
        ===================== */
